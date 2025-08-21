@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    overflow: hidden;
+}
+
+.app-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    background: white;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.toolbar h1 {
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.color-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-picker label {
+    font-weight: 500;
+    color: #555;
+}
+
+.color-options {
+    display: flex;
+    gap: 8px;
+}
+
+.color-option {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.color-option:hover,
+.color-option.active {
+    border-color: #333;
+    transform: scale(1.1);
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    background: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.canvas-grid {
+    min-width: 2000px;
+    min-height: 2000px;
+    position: relative;
+}
+
+.sticky-note {
+    position: absolute;
+    width: 200px;
+    min-height: 150px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    cursor: move;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+    user-select: none;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.sticky-note:hover {
+    transform: scale(1.02) rotate(-0.5deg);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.sticky-note.selected {
+    border: 2px solid #007bff;
+    z-index: 101;
+}
+
+.sticky-note.dragging {
+    transform: rotate(5deg);
+    z-index: 1000;
+    opacity: 0.9;
+}
+
+.sticky-note .delete-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.sticky-note:hover .delete-btn {
+    display: flex;
+}
+
+.sticky-note .delete-btn:hover {
+    background: #c82333;
+}
+
+.sticky-note .note-content {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    resize: none;
+    outline: none;
+    color: #333;
+}
+
+.sticky-note .note-content:read-only {
+    cursor: move;
+}
+
+.note-yellow {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+}
+
+.note-pink {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.note-blue {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+.note-green {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.note-purple {
+    background-color: #e2d9f3;
+    border-color: #d6c9e3;
+}
+
+.note-orange {
+    background-color: #ffeaa7;
+    border-color: #fdcb6e;
+}
+
+.help-text {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: 1000;
+}
+
+@media (max-width: 768px) {
+    .toolbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .sticky-note {
+        width: 180px;
+        min-height: 120px;
+        padding: 12px;
+    }
+    
+    .help-text {
+        font-size: 10px;
+        padding: 8px 16px;
+    }
+}

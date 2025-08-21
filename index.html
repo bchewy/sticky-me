@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Notes Canvas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="toolbar">
+            <h1>Sticky Notes Canvas</h1>
+            <div class="controls">
+                <button id="add-note-btn" class="btn btn-primary">+ Add Note</button>
+                <div class="color-picker">
+                    <label>Color:</label>
+                    <div class="color-options">
+                        <div class="color-option active" data-color="yellow" style="background-color: #fff3cd;"></div>
+                        <div class="color-option" data-color="pink" style="background-color: #f8d7da;"></div>
+                        <div class="color-option" data-color="blue" style="background-color: #d1ecf1;"></div>
+                        <div class="color-option" data-color="green" style="background-color: #d4edda;"></div>
+                        <div class="color-option" data-color="purple" style="background-color: #e2d9f3;"></div>
+                        <div class="color-option" data-color="orange" style="background-color: #ffeaa7;"></div>
+                    </div>
+                </div>
+                <button id="clear-all-btn" class="btn btn-danger">Clear All</button>
+            </div>
+        </header>
+        
+        <div class="canvas-container" id="canvas">
+            <div class="canvas-grid"></div>
+        </div>
+        
+        <div class="help-text">
+            <p>Double-click a note to edit • Drag notes to move • Press 'N' for new note • Press 'Delete' to remove selected note</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
